@@ -1,0 +1,34 @@
+# System and Editor Specific
+.DS_Store
+.vscode/
+.idea/
+.antigravitycli/
+
+# Python Cache and Compilation
+__pycache__/
+*.py[cod]
+*$py.class
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build and Packaging
+build/
+dist/
+*.egg-info/
+
+# Submodules
+plasmallm
+
+# Test/Diagnostic files
+test_*
+ruff_output.txt
+bandit_output.txt
+
+

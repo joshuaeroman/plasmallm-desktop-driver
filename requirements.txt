@@ -1,0 +1,18 @@
+# Plasmallm Desktop Driver Dependencies
+
+# NOTE: The following dependencies are generally better installed via your system's package manager
+# (e.g. dnf, apt) to ensure proper integration with your desktop environment.
+# Only install these via pip if your system packages are missing or broken.
+
+# Python bindings for D-Bus; used to expose the driver daemon service and communicate with system services
+dbus-python
+
+# Python bindings for GLib/GObject; used to run the GLib main event loop for asynchronous operations
+PyGObject
+
+# Qt 6 Python bindings; used to build the authorization consent dialog and status tray indicator UI
+PySide6
+
+# Python Imaging Library (PIL) fork; used to perform cursor/active-window crop operations on screenshots
+Pillow
+

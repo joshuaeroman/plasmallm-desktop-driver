@@ -1,0 +1,12 @@
+[Unit]
+Description=PlasmaLLM Desktop Driver Daemon
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/plasmallm-desktop-driver/plasmallm-desktop-driver.py
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=PlasmaLLM Desktop Driver
+Exec=EXEC_PATH
+Icon=plasmallm
+NoDisplay=true
