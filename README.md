@@ -31,7 +31,7 @@ An explicit user approval is required only during the initial connection handsha
 
 ### 1. Using Pre-built Packages (Recommended)
 
-Download the latest `.deb` or `.rpm` package from the [Releases](https://github.com/joshuaroman/plasmallm-desktop-driver/releases) page.
+Download the latest `.deb` or `.rpm` package from the [Releases](https://github.com/joshuaeroman/plasmallm-desktop-driver/releases) page.
 
 **Debian/Ubuntu**:
 ```bash
