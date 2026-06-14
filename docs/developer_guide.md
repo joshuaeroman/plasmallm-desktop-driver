@@ -64,16 +64,16 @@ All communications (sent over D-Bus `payload_json` strings) use the JSON-RPC for
 ### Message Format
 - **Request**: `{"method": "<method_name>", "params": { ... }}` followed by `\n`.
 - **Response**: `{"status": "success", "result": ...}` or `{"status": "error", "message": "..."}` followed by `\n`.
+  *Note: All successful command responses automatically include `windows_summary` (a list of open windows), `operating_context_uuid`, and `focused_item` (the currently focused UI element from the accessibility tree).*
 
 ### B. Input Emulation Commands
 
-To reduce API roundtrips and enable instant visual feedback, every input emulation command automatically returns a list of base64-encoded confirmation screenshots/crops in the `"images"` field of the response:
-- **Response Format**: `"images": ["<base64_jpeg_crop>", "<base64_jpeg_full>"]`
+To reduce API roundtrips and enable instant visual feedback, every input emulation command automatically returns a base64-encoded confirmation crop in the `"images"` field of the response:
+- **Response Format**: `"images": ["<base64_jpeg_crop>"]`
   - Index `0` (`crop`): Bounding crop centered on coordinate after action completes (with layout grid, or with target indicator showing `"mouse moved here"` for move commands).
-  - Index `1` (`full`): Full-screen screenshot overlaid with 10x10 coordinate grid.
 - **For `move_mouse`, `click`, and `fill_text`**: The crop is centered around the target coordinate.
 - **For `drag`**: The crop is a bounding box enclosing all points in the path with 50px of padding.
-- **For `input_text` and `press_key`**: Screen-wide crops/screenshots are returned in the list.
+- **For `input_text` and `press_key`**: A crop centered around the current pointer position is returned.
 
 #### 1. Move Mouse
 Emulates moving the pointer to the specified normalized screen coordinate.
@@ -89,7 +89,7 @@ Emulates moving the pointer to the specified normalized screen coordinate.
   ```
 - **Response**:
   ```json
-  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>", "<base64_jpeg_full>"]}
+  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>"]}
   ```
  
 #### 2. Click
@@ -109,7 +109,7 @@ Emulates a pointer click at the specified normalized screen coordinate.
   *Note: `button` codes: `1` = Left Click, `2` = Middle Click, `3` = Right Click.*
 - **Response**:
   ```json
-  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>", "<base64_jpeg_full>"]}
+  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>"]}
   ```
  
 #### 3. Drag
@@ -133,7 +133,7 @@ Emulates clicking, holding, dragging pointer along a path, and releasing. Suppor
   *Note: `interpolation` can be `"linear"` (moving in straight lines between path points at constant speed) or `"bezier"` (evaluating the entire path as a single smooth Bezier curve using De Casteljau's algorithm).*
 - **Response**:
   ```json
-  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>", "<base64_jpeg_full>"]}
+  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>"]}
   ```
  
 #### 4. Fill Text Macro
@@ -152,7 +152,7 @@ Clicks at the specified coordinates, waits, clears the field if specified, and i
   ```
 - **Response**:
   ```json
-  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>", "<base64_jpeg_full>"]}
+  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>"]}
   ```
  
 #### 5. Input Text
@@ -163,7 +163,7 @@ Types a string of text at the current cursor position. Supports alpha-numerics a
   ```
 - **Response**:
   ```json
-  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>", "<base64_jpeg_full>"]}
+  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>"]}
   ```
  
 #### 6. Press Key
@@ -174,7 +174,7 @@ Triggers key combinations (e.g. `ctrl+c`, `alt+tab`). Keys are case-insensitive 
   ```
 - **Response**:
   ```json
-  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>", "<base64_jpeg_full>"]}
+  {"status": "success", "result": true, "images": ["<base64_jpeg_crop>"]}
   ```
 
 ---
